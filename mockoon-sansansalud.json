@@ -1,0 +1,208 @@
+{
+  "uuid": "ee2d2d7d-f1dc-4d17-bd96-d877d1fce372",
+  "lastMigration": 33,
+  "name": "SansanSalud - API Hospitalaria",
+  "endpointPrefix": "/api",
+  "latency": 0,
+  "port": 3001,
+  "hostname": "0.0.0.0",
+  "folders": [],
+  "routes": [
+    {
+      "uuid": "f41420bb-62ef-4c4d-bdad-603b957e56bb",
+      "type": "http",
+      "documentation": "Obtener listado de atenciones médicas",
+      "method": "get",
+      "endpoint": "atenciones",
+      "responses": [
+        {
+          "uuid": "93d5d874-dffd-407e-a22a-e9907a8f0f97",
+          "rules": [],
+          "rulesOperator": "AND",
+          "statusCode": 200,
+          "label": "200 - Listado de atenciones",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "[\n  {\n    \"id\": \"AT-101\",\n    \"pacienteRut\": \"19876543-2\",\n    \"pacienteNombre\": \"Constanza\",\n    \"pacienteApellido\": \"Valenzuela\",\n    \"medicoNombre\": \"Roberto\",\n    \"medicoApellido\": \"Munoz\",\n    \"especialidad\": \"CARDIOLOGIA\",\n    \"fechaHora\": \"2026-12-01T09:30:00Z\",\n    \"prevision\": \"FONASA\",\n    \"valorConsulta\": 45000,\n    \"estado\": \"CONFIRMADA\",\n    \"boxAtencion\": \"Box 304 - Piso 3\",\n    \"observacionesInternas\": \"Paciente con antecedentes de hipertensi?n arterial\",\n    \"sucursal\": \"Cl?nica Vi?a del Mar\",\n    \"codigoArancelario\": \"CARD-01-FON\"\n  },\n  {\n    \"id\": \"AT-102\",\n    \"pacienteRut\": \"17654321-K\",\n    \"pacienteNombre\": \"Diego\",\n    \"pacienteApellido\": \"Martinez\",\n    \"medicoNombre\": \"Camila\",\n    \"medicoApellido\": \"Fernandez\",\n    \"especialidad\": \"TRAUMATOLOGIA\",\n    \"fechaHora\": \"2026-12-01T11:00:00Z\",\n    \"prevision\": \"ISAPRE\",\n    \"valorConsulta\": 60000,\n    \"estado\": \"PENDIENTE\",\n    \"boxAtencion\": \"Box 102 - Piso 1\",\n    \"observacionesInternas\": \"Revisi?n radiograf?a de tobillo izquierdo\",\n    \"sucursal\": \"Centro M?dico Re?aca\",\n    \"codigoArancelario\": \"TRAUM-04-ISA\"\n  },\n  {\n    \"id\": \"AT-103\",\n    \"pacienteRut\": \"20123456-7\",\n    \"pacienteNombre\": \"Valentina\",\n    \"pacienteApellido\": \"Rivas\",\n    \"medicoNombre\": \"Matias\",\n    \"medicoApellido\": \"Sepulveda\",\n    \"especialidad\": \"PEDIATRIA\",\n    \"fechaHora\": \"2026-12-01T14:15:00Z\",\n    \"prevision\": \"PARTICULAR\",\n    \"valorConsulta\": 50000,\n    \"estado\": \"REALIZADA\",\n    \"boxAtencion\": \"Box 208 - Piso 2\",\n    \"observacionesInternas\": \"Control de ni?o sano 4 a?os\",\n    \"sucursal\": \"Cl?nica Vi?a del Mar\",\n    \"codigoArancelario\": \"PED-02-PART\"\n  }\n]",
+          "latency": 0,
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "4769fb54-f5d8-4594-9295-ec3df7e87545",
+      "type": "http",
+      "documentation": "Obtener el detalle de una atención por ID",
+      "method": "get",
+      "endpoint": "atenciones/:id",
+      "responses": [
+        {
+          "uuid": "88f76c2f-74b8-441a-ac66-72a4d1b8ff91",
+          "rules": [
+            {
+              "target": "params",
+              "modifier": "id",
+              "value": "AT-101",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "AND",
+          "statusCode": 200,
+          "label": "200 - AT-101",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"id\": \"AT-101\",\n  \"pacienteRut\": \"19876543-2\",\n  \"pacienteNombre\": \"Constanza\",\n  \"pacienteApellido\": \"Valenzuela\",\n  \"medicoNombre\": \"Roberto\",\n  \"medicoApellido\": \"Munoz\",\n  \"especialidad\": \"CARDIOLOGIA\",\n  \"fechaHora\": \"2026-12-01T09:30:00Z\",\n  \"prevision\": \"FONASA\",\n  \"valorConsulta\": 45000,\n  \"estado\": \"CONFIRMADA\",\n  \"boxAtencion\": \"Box 304 - Piso 3\",\n  \"observacionesInternas\": \"Paciente con antecedentes de hipertensi?n arterial\",\n  \"sucursal\": \"Cl?nica Vi?a del Mar\",\n  \"codigoArancelario\": \"CARD-01-FON\"\n}",
+          "latency": 0,
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "5420c8ce-e69c-47e2-8e41-6a34a6763825",
+          "rules": [
+            {
+              "target": "params",
+              "modifier": "id",
+              "value": "AT-102",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "AND",
+          "statusCode": 200,
+          "label": "200 - AT-102",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"id\": \"AT-102\",\n  \"pacienteRut\": \"17654321-K\",\n  \"pacienteNombre\": \"Diego\",\n  \"pacienteApellido\": \"Martinez\",\n  \"medicoNombre\": \"Camila\",\n  \"medicoApellido\": \"Fernandez\",\n  \"especialidad\": \"TRAUMATOLOGIA\",\n  \"fechaHora\": \"2026-12-01T11:00:00Z\",\n  \"prevision\": \"ISAPRE\",\n  \"valorConsulta\": 60000,\n  \"estado\": \"PENDIENTE\",\n  \"boxAtencion\": \"Box 102 - Piso 1\",\n  \"observacionesInternas\": \"Revisi?n radiograf?a de tobillo izquierdo\",\n  \"sucursal\": \"Centro M?dico Re?aca\",\n  \"codigoArancelario\": \"TRAUM-04-ISA\"\n}",
+          "latency": 0,
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "99f8d316-60c6-4556-8d5e-ecdbcb6f6486",
+          "rules": [
+            {
+              "target": "params",
+              "modifier": "id",
+              "value": "AT-103",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "AND",
+          "statusCode": 200,
+          "label": "200 - AT-103",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"id\": \"AT-103\",\n  \"pacienteRut\": \"20123456-7\",\n  \"pacienteNombre\": \"Valentina\",\n  \"pacienteApellido\": \"Rivas\",\n  \"medicoNombre\": \"Matias\",\n  \"medicoApellido\": \"Sepulveda\",\n  \"especialidad\": \"PEDIATRIA\",\n  \"fechaHora\": \"2026-12-01T14:15:00Z\",\n  \"prevision\": \"PARTICULAR\",\n  \"valorConsulta\": 50000,\n  \"estado\": \"REALIZADA\",\n  \"boxAtencion\": \"Box 208 - Piso 2\",\n  \"observacionesInternas\": \"Control de ni?o sano 4 a?os\",\n  \"sucursal\": \"Cl?nica Vi?a del Mar\",\n  \"codigoArancelario\": \"PED-02-PART\"\n}",
+          "latency": 0,
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "f7d66616-fa25-4ab2-9326-491ba9ad005a",
+          "rules": [],
+          "rulesOperator": "AND",
+          "statusCode": 404,
+          "label": "404 - Atenci?n no encontrada",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"statusCode\": 404,\n  \"message\": \"Atenci?n m?dica no encontrada\",\n  \"error\": \"Not Found\"\n}",
+          "latency": 0,
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    }
+  ],
+  "rootChildren": [
+    {
+      "type": "route",
+      "uuid": "f41420bb-62ef-4c4d-bdad-603b957e56bb"
+    },
+    {
+      "type": "route",
+      "uuid": "4769fb54-f5d8-4594-9295-ec3df7e87545"
+    }
+  ],
+  "proxyMode": false,
+  "proxyHost": "",
+  "proxyRemovePrefix": false,
+  "tlsOptions": {
+    "enabled": false,
+    "type": "CERT",
+    "pfxPath": "",
+    "certPath": "",
+    "keyPath": "",
+    "caPath": "",
+    "passphrase": ""
+  },
+  "cors": true,
+  "headers": [],
+  "proxyReqHeaders": [],
+  "proxyResHeaders": [],
+  "data": [],
+  "callbacks": []
+}
